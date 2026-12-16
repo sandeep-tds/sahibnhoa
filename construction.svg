@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" shape-rendering="crispEdges">
+ <defs><pattern id="windows" width="20" height="24" patternUnits="userSpaceOnUse"><rect width="20" height="24" fill="#c7d1b6"/><rect x="7" y="7" width="5" height="9" fill="#adbd97"/></pattern><g id="helmet" fill="#d4ad54"><path d="M-5 0h49v10h-49zM3-13h33V0H3zM13-17h12V1H13z"/></g></defs>
+ <rect width="640" height="360" fill="#e3ead5"/>
+ <g fill="#faf9ed"><path d="M35 42h70v9H25v14h90V51H95v-9H80V32H48v10z"/><path d="M490 58h87v9h16v15H475V67h15z"/></g>
+ <path d="M0 207h45v87H0zM52 183h57v111H52zM119 220h68v74h-68zM454 199h56v95h-56zM519 173h68v121h-68zM596 209h44v85h-44z" fill="url(#windows)"/>
+ <path d="M0 294h640v66H0z" fill="#d0d9b7"/><path d="M0 294h640v7H0z" fill="#98ac7d"/>
+ <g fill="#81966d"><path d="M233 68h7v226h-7zM394 68h7v226h-7zM234 93h166v7H234zM234 166h166v7H234zM234 239h166v7H234z"/><path d="M237 101h8v13h-8zM245 114h8v13h-8zM253 127h8v13h-8zM261 140h8v13h-8zM269 153h8v13h-8zM363 177h8v13h-8zM371 190h8v13h-8zM379 203h8v13h-8zM387 216h8v13h-8z"/></g>
+ <path d="M271 114h39v13h26v-13h39v13h13v52h-13v13h-13v13h-13v13h-13v13h-26v-13h-13v-13h-13v-13h-13v-13h-13v-52h13z" fill="#bd6047"/><path d="M337 190h12v13h-12zM323 203h13v15h-13z" fill="#e3ead5"/>
+ <g transform="translate(150 212)"><path d="M2 2h31v11h9v29H1z" fill="#b98158"/><path d="M-2 7h8v17h-8zM6-1h29v9H6z" fill="#34382f"/><use href="#helmet"/><path d="M5 42h32v27H5zM-4 42h9v29h-9zM37 42h9v23h-9z" fill="#405867"/><path d="M-5 68H5v8H-5zM38 64h10v8H38z" fill="#b98158"/><path d="M7 69h11v17H7zM26 69h11v17H26z" fill="#3e4846"/><path d="M3 84h16v6H3zM25 84h17v6H25zM27 18h5v5h-5z" fill="#303d35"/></g>
+ <g transform="translate(442 212)"><path d="M0 2h34v11h7v29H0z" fill="#d7a275"/><path d="M-5 5h9v44h-9zM34 6h9v43h-9zM1-2h34v9H1z" fill="#34382f"/><use href="#helmet"/><path d="M1 42h33v29H1zM-5 53h44v20H-5zM-9 42H1v25H-9zM34 42h10v25H34z" fill="#c97455"/><path d="M-9 66H1v9H-9zM35 66h10v9H35zM4 73h10v12H4zM23 73h10v12H23z" fill="#d7a275"/><path d="M0 84h16v6H0zM22 84h16v6H22zM8 18h5v5H8z" fill="#303d35"/></g>
+ <path d="M197 269h16v5h-16zM203 268h5v26h-5zM270 262h95v6h-95zM278 268h6v43h-6zM351 268h6v43h-6z" fill="#687c5e"/><path d="M277 269h77v28h-77z" fill="#d8b65b"/><path d="M278 269h10v7h-10zM298 269h10v7h-10zM318 269h10v7h-10zM338 269h10v7h-10z" fill="#3e5140"/>
+ <text x="315" y="288" font-family="monospace" font-size="9" font-weight="bold" text-anchor="middle" fill="#3e5140">LOVE AT WORK</text>
+ <path d="M80 293h12v-28h10v28h12v7H80zM531 293h12v-28h10v28h12v7h-34z" fill="#b9744d"/><path d="M88 281h17v5H88zM539 281h17v5h-17z" fill="#f8edd4"/>
+ <path d="M18 329h600" stroke="#f8edd4" stroke-width="3" stroke-dasharray="25 32"/>
+</svg>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f3e8">
+  <meta name="description" content="Two hearts. Six chapters. One little wedding adventure for Sahib and Hoa.">
+  <title>Sahib & Hoa · A little adventure</title>
+  <link rel="icon" href="./heart.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./engine.js"></script>
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <header class="masthead"><a href="./" class="brand"><span class="pixel-heart" aria-hidden="true">♥</span> SAHIB & HOA</a><span class="edition">A LITTLE WEDDING ADVENTURE</span><button id="sound" class="quiet" aria-label="Turn sound on">Sound off</button></header>
+  <main>
+    <section id="welcome" class="welcome">
+      <div class="intro"><p class="eyebrow">MADE WITH LOVE · PLAYER 1 + PLAYER 2</p><h1>Two hearts.<br>A world apart.<br><em>One adventure.</em></h1><p class="intro-copy">From Mumbai and Hanoi to a little meeting in Leipzig. Follow Sahib & Hoa across the miles—and find a surprise at the end.</p><form id="unlock-form"><label for="password">THE SECRET FROM YOUR ENVELOPE</label><div class="input-row"><input id="password" type="password" autocomplete="off" placeholder="Your secret password" required aria-describedby="password-error"><button class="primary" type="submit">Let's play <span aria-hidden="true">↗</span></button></div><p id="password-error" class="error" aria-live="polite"></p></form><p class="tiny">A few minutes. A few little puzzles. A whole lot of love.</p></div>
+      <div class="postcard"><div class="postcard-top"><span>THE LONG WAY TO YOU</span><span>01 / ∞</span></div><canvas id="cover" width="640" height="400" aria-label="Pixel art of Sahib and Hoa beneath a heart, with a city skyline"></canvas><div class="postcard-bottom"><span>MUMBAI ↔ HANOI</span><span>TWO PLAYERS. ONE TEAM.</span></div></div>
+    </section>
+    <section id="adventure" hidden>
+      <div class="game-heading"><div><p id="chapter" class="eyebrow"></p><h1 id="city"></h1></div><button id="restart" class="quiet">Start over</button></div>
+      <nav id="route" class="route" aria-label="Journey progress"></nav>
+      <div class="game-frame"><div class="hud"><span id="player-label"></span><span id="hearts" aria-live="polite">♡ ♡ ♡</span></div><canvas id="game" width="640" height="400" tabindex="0" aria-label="Platform game. Move with arrow keys or A and D. Jump with Space, W, or up arrow. Collect three hearts and reach the flag. Touch controls are below."></canvas><div class="scene-caption"><span id="mission"></span><span class="live-dot">NO RUSH. YOU'RE TOGETHER.</span></div></div>
+      <div class="controls"><div class="direction-controls"><button data-control="left" aria-label="Move left">←</button><button data-control="right" aria-label="Move right">→</button></div><p>Collect the hearts.<br><span>Then head to the little flag.</span></p><button data-control="jump" class="jump">JUMP <span>↑</span></button></div>
+      <div class="game-footer"><span class="desktop-tip">← → to move · SPACE to jump</span><span class="mobile-tip">Hold arrows to move · tap JUMP</span><button id="skip" class="quiet">Skip this chapter ↗</button></div>
+    </section>
+    <section id="ending" class="ending" hidden><p class="eyebrow">FINAL DESTINATION · HANOI</p><div class="big-heart" aria-hidden="true">♥</div><h1>Home is<br><em>each other.</em></h1><p>From two different beginnings to a lifetime of adventures together.</p><button id="open-gift" class="primary">Open your wedding gift ✦</button><div id="gift" class="gift" hidden><p class="eyebrow">A LITTLE SOMETHING FOR YOUR NEXT CHAPTER</p><h2>Your gift is already<br>in your bank account.</h2><p>A little cash, a lot of love, and one wish: that your next adventure is even more beautiful than the last.</p><p class="signature">To Sahib & Hoa, with love. ♥</p><button id="replay" class="quiet">Play the journey again ↺</button></div></section>
+  </main>
+  <footer class="page-footer"><span>MUMBAI · HANOI · LEIPZIG · MANNHEIM · HEIDENHEIM</span><span>ALL ROADS LEAD TO YOU <span class="pixel-heart">♥</span></span></footer>
+  <dialog id="puzzle" aria-labelledby="puzzle-title" aria-describedby="puzzle-copy"><div class="puzzle-head"><span class="eyebrow">A LITTLE MILESTONE</span><button id="close-puzzle" class="quiet" aria-label="Close puzzle">✕</button></div><h2 id="puzzle-title"></h2><p id="puzzle-copy"></p><div id="puzzle-content"></div><p id="puzzle-message" aria-live="polite"></p><div class="puzzle-footer"><button id="hint" class="quiet">A little hint?</button><button id="next" class="primary" hidden>Next chapter →</button></div></dialog>
+</body>
+</html>
