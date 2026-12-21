@@ -8,9 +8,9 @@ Live site: https://sandeep-tds.github.io/sahibnhoa/
 
 Envelope password: **`sahibandhoa`** (case insensitive).
 
-Until **25 December 2026, 00:00 in Hanoi (UTC+7)**, the QR destination displays a construction meme and countdown. `launch.js` switches visitors to `game.html` automatically at that time, using their device clock. The printed QR URL does not change.
+The public QR destination displays a construction meme while the expanded game is being built. There is no automatic date-based release. The QR URL stays the same when the new game is ready to launch.
 
-To keep refining and previewing the game before Christmas, open https://sandeep-tds.github.io/sahibnhoa/game.html directly. The game stays password protected. Future game improvements still need to be committed and deployed.
+The original prototype can still be previewed at https://sandeep-tds.github.io/sahibnhoa/game.html. It keeps its original password. The new game will have separate character arcs, level passwords, and an RPG-style presentation.
 
 Move with the on-screen arrows or **← / → / A / D**. Jump with **JUMP / Space / ↑ / W**. Collect all three hearts and reach the flag to open each puzzle. Hints and chapter skipping are available. Progress saves on the current device; “Start over” resets it. Sound is optional and starts off.
 
