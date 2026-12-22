@@ -17,19 +17,20 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Sahib & Hoa · An Adventure to Remember</title>
   <link rel="icon" href="./assets/heart.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles/opening.css">
+  <link rel="stylesheet" href="./styles/opening.css?v=enter-1">
   <link rel="stylesheet" href="./styles/adventure.css?v=pixel-1">
-  <script type="module" src="./scripts/opening.mjs?v=pixel-1"></script>
+  <script type="module" src="./scripts/opening.mjs?v=enter-1"></script>
 </head>
 <body>
-  <main class="game-case">
-    <header class="topbar"><a class="brand" href="../" aria-label="Sahib and Hoa title screen"><span aria-hidden="true">♥</span> SAHIB & HOA. ONE FOREVER.</a><button id="music" class="small-button" aria-pressed="true" aria-label="Turn music off"><span aria-hidden="true">♫</span> Music on</button><button id="reset-shortcut" class="reset-shortcut" aria-label="Reset all progress" title="Reset all progress">↺</button></header>
+  <main class="game-case awaiting-entry">
+    <header class="topbar" hidden><a class="brand" href="../" aria-label="Sahib and Hoa title screen"><span aria-hidden="true">♥</span> SAHIB & HOA. ONE FOREVER.</a><button id="music" class="small-button" aria-pressed="true" aria-label="Turn music off"><span aria-hidden="true">♫</span> Music on</button><button id="reset-shortcut" class="reset-shortcut" aria-label="Reset all progress" title="Reset all progress">↺</button></header>
     <section class="title-screen" aria-labelledby="game-title">
       <div class="cover">
         <img src="./assets/cover-watercolor.webp" width="1024" height="1024" alt="Watercolor Sahib and Hoa wearing matching sunglasses beneath a tropical sunset, with Hoa making a peace sign">
       </div>
       <div class="cover-title"><h1 id="game-title">SAHIB <span>&</span> HOA</h1><div class="title-rule"><span></span><b>AN ADVENTURE TO REMEMBER</b><span></span></div></div>
-      <div class="entry-panel">
+      <div class="welcome-entry"><button id="enter-game" class="start-button"><span>ENTER</span><span aria-hidden="true">→</span></button></div>
+      <div class="entry-panel" hidden>
         <div class="entry-heading"><p class="eyebrow">STORY MODE</p><span class="menu-prompt">CHOOSE YOUR PATH</span></div>
         <nav class="main-menu" aria-label="Game main menu">
           <button id="play-sahib" class="menu-option character-option"><img class="character-icon" src="./assets/groom-tux.svg" width="100" height="108" alt="" aria-hidden="true"><strong class="character-label">PLAY AS SAHIB</strong></button>

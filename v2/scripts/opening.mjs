@@ -1,11 +1,11 @@
 import { chapters, resolvePassword } from './passwords.mjs';
-import { TitleMusic } from './audio.mjs?v=pixel-1';
+import { TitleMusic } from './audio.mjs?v=enter-1';
 import { ProgressStore } from './progress.mjs';
 import { Adventure } from './adventure.mjs?v=pixel-1';
 const $ = id => document.getElementById(id);
 const music = new TitleMusic();
 const MUSIC_KEY='sahib-hoa-v2-music';
-let musicEnabled=true,musicStarting=null,observedAudio=null;
+let musicEnabled=true,entered=false,observedAudio=null;
 try{musicEnabled=localStorage.getItem(MUSIC_KEY)!=='off';}catch{}
 const store = new ProgressStore(), titleScreen = document.querySelector('.title-screen');
 let selectedId = null, directCityChapter = null, returnTarget = $('play-sahib');
@@ -101,32 +101,42 @@ $('confirm-reset').onclick = () => {
 function showMusicState(){
   const control=$('music');control.replaceChildren();const symbol=document.createElement('span');symbol.textContent='♫';symbol.setAttribute('aria-hidden','true');control.append(symbol,document.createTextNode('Music '+(musicEnabled?'on':'off')));
   const playing=music.active&&music.context?.state==='running';
-  control.setAttribute('aria-pressed',String(musicEnabled));control.setAttribute('aria-label',musicEnabled&&!playing?'Start music':'Turn music '+(musicEnabled?'off':'on'));control.dataset.state=playing?'playing':musicEnabled?'ready':'muted';
+  control.setAttribute('aria-pressed',String(musicEnabled));control.setAttribute('aria-label','Turn music '+(musicEnabled?'off':'on'));control.dataset.state=playing?'playing':musicEnabled?'ready':'muted';
 }
 function saveMusicPreference(){try{localStorage.setItem(MUSIC_KEY,musicEnabled?'on':'off');}catch{}}
-async function startMusic(){
-  if(!musicEnabled)return;
-  // Android grants touch activation on release. Resume here even if an earlier
-  // resume is still pending, so one blocked attempt cannot trap the music.
-  try{const unlocking=music.unlock();unlocking.catch(()=>{});if(observedAudio!==music.context){observedAudio=music.context;observedAudio.addEventListener('statechange',showMusicState);}}
-  catch{ $('music').textContent='Tap for music';$('music').dataset.state='retry';return; }
-  if(musicStarting)return musicStarting;
-  if(music.active){showMusicState();return;}
-  musicStarting=music.start().then(()=>{if(!musicEnabled)music.stop();else $('music').dataset.state='playing';}).catch(()=>{if(musicEnabled){$('music').textContent='Tap for music';$('music').dataset.state='retry';}}).finally(()=>{musicStarting=null;if($('music').dataset.state!=='retry')showMusicState();});
-  return musicStarting;
+function startMusic(){
+  if(!entered||!musicEnabled)return;
+  try{
+    // Start sources inside the gesture, before waiting for Android to resume.
+    const started=music.start();
+    if(observedAudio!==music.context){observedAudio=music.context;observedAudio.addEventListener('statechange',showMusicState);}
+    started.then(()=>{if(!musicEnabled)music.stop();showMusicState();}).catch(()=>{showMusicState();});
+  }catch{showMusicState();}
+  showMusicState();
 }
-function startOnGesture(event){if(!musicEnabled||event.target?.closest?.('#music'))return;void startMusic();}
+function startOnGesture(event){if(!entered||!musicEnabled||event.target?.closest?.('#music'))return;startMusic();}
 document.addEventListener('pointerup',startOnGesture,{capture:true});
 document.addEventListener('touchend',startOnGesture,{capture:true});
 document.addEventListener('click',startOnGesture,{capture:true});
 document.addEventListener('keydown',startOnGesture,{capture:true});
-$('music').onclick=async()=>{
-  if(musicEnabled&&(!music.active||music.context?.state!=='running')){await startMusic();return;}
-  musicEnabled=!musicEnabled;saveMusicPreference();if(!musicEnabled)music.stop();showMusicState();if(musicEnabled)await startMusic();
+$('enter-game').onclick=()=>{
+  if(entered)return;
+  entered=true;startMusic();
+  document.querySelector('.welcome-entry').hidden=true;
+  document.querySelector('.entry-panel').hidden=false;
+  document.querySelector('.topbar').hidden=false;
+  document.querySelector('.game-case').classList.remove('awaiting-entry');
+  $('play-sahib').focus({preventScroll:true});
+  openRequestedChapter();
+};
+$('music').onclick=()=>{
+  musicEnabled=!musicEnabled;saveMusicPreference();
+  if(musicEnabled)startMusic();else music.stop();
+  showMusicState();
 };
 showMusicState();
 document.addEventListener('visibilitychange', () => { if (music.context) { if (document.hidden) music.context.suspend().catch(() => {}); else if (music.active) music.context.resume().catch(() => {}); } });
 window.addEventListener('pagehide', () => music.stop());
 updateContinue();
 const requestedChapter=chapters.find(chapter=>chapter.id===new URLSearchParams(location.search).get('chapter'));
-if(requestedChapter){returnTarget=$('chapters');if(store.data.unlocked.includes(requestedChapter.id))showScene(requestedChapter,requestedChapter.id!=='halong');else openPassword(requestedChapter,$('chapters'),requestedChapter.id!=='halong');}
+function openRequestedChapter(){if(requestedChapter){returnTarget=$('chapters');if(store.data.unlocked.includes(requestedChapter.id))showScene(requestedChapter,requestedChapter.id!=='halong');else openPassword(requestedChapter,$('chapters'),requestedChapter.id!=='halong');}}

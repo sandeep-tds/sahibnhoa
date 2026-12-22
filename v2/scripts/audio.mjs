@@ -53,17 +53,24 @@ export class TitleMusic {
     const Audio = window.AudioContext || window.webkitAudioContext;
     if (!Audio) throw new Error('Audio is unavailable');
     this.context ||= new Audio(); this.prepare(this.context);
-    return this.context.resume();
+    const resumed=this.context.resume();
+    // Prime the phone's audio output synchronously during the trusted gesture.
+    const source=this.context.createBufferSource();
+    source.buffer=this.context.createBuffer(1,1,this.context.sampleRate);
+    source.connect(this.context.destination);source.onended=()=>source.disconnect();source.start(0);
+    return resumed;
   }
-  async start() {
-    if (this.active) { await this.unlock(); return; }
-    await this.unlock();
+  start() {
+    if (this.active && this.context.state === 'running') return Promise.resolve();
+    const resumed=this.unlock();
+    if (this.active) return resumed.then(()=>this.tick());
     this.delay.delayTime.setValueAtTime(this.eighth() * .75, this.context.currentTime);
     this.master.gain.cancelScheduledValues(this.context.currentTime);
     this.master.gain.setTargetAtTime(this.sceneVolume(), this.context.currentTime, .08);
     if(this.sceneBus.sources.size){this.sceneBus.gain.setTargetAtTime(0,this.context.currentTime,.02);this.sceneBus=this.createSceneBus(this.context.currentTime);}
     this.active = true; this.step = 0; this.nextTime = this.context.currentTime + .04;
-    this.tick(); this.timer = window.setInterval(() => this.tick(), 30);
+    this.tick(true); this.timer = window.setInterval(() => this.tick(), 30);
+    return resumed.then(()=>this.tick());
   }
   setMode(mode) {
     const next = ['swagger', 'takeoff'].includes(mode) || Object.hasOwn(SCREEN_CUES, mode) ? mode : 'adventure';
@@ -180,8 +187,8 @@ export class TitleMusic {
     const melody = [[78,0,81,83,81,0,78,76],[79,0,83,86,83,81,79,0],[78,76,74,0,78,81,0,78],[76,0,73,76,81,0,76,0]][bar][i];
     this.tone(melody,time,.28,'triangle',.066,4200,true);
   }
-  tick() {
-    if (!this.active || this.context.state !== 'running' || document.hidden) return;
+  tick(initial = false) {
+    if (!this.active || (!initial && this.context.state !== 'running') || document.hidden) return;
     const now = this.context.currentTime;
     if (this.nextTime < now) this.nextTime = now + .025;
     while (this.nextTime < now + .14) {

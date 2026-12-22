@@ -89,3 +89,13 @@ input:focus-visible { outline-offset: 1px; }
 @media(max-width: 480px) { body { padding: 0; } .game-case { max-width: none; border: 0; box-shadow: none; } .topbar { padding: calc(12px + env(safe-area-inset-top)) 17px 12px; } .cover { height: clamp(265px,38svh,335px); } .cover-title { left: 17px; right: 17px; bottom: 19px; } h1 { font-size: clamp(42px,12.5vw,56px); } .entry-panel { padding: 19px 18px 15px; } .case-footer { padding-bottom: calc(12px + env(safe-area-inset-bottom)); } }
 @media(max-width: 360px) { .topbar { padding-inline: 13px; } .brand { font-size: 7px; } .small-button { font-size: 8px; padding-inline: 7px; } .entry-panel { padding-inline: 14px; } .menu-option { padding-inline: 10px; gap: 10px; } .level-jumper { padding-left: 7px; } .option-copy strong { font-size: 20px; } .option-copy small { font-size: 8px; } .entry-footer { font-size: 5.5px; } .title-rule { font-size: 6px; gap: 6px; } dialog { padding: 20px; } .chapter-button { padding: 12px 10px; gap: 8px; } .chapter-button strong { font-size: 21px; } .chapter-button .badge { font-size: 6px; } }
 @media(prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; } }
+
+/* The cover is the invitation; Enter unlocks sound and reveals the menu. */
+.welcome-entry { padding: 8px 22px calc(24px + env(safe-area-inset-bottom)); }
+.welcome-entry .start-button { justify-content: center; position: relative; min-height: 58px; font-size: 25px; }
+.welcome-entry .start-button>span:last-child { position: absolute; right: 20px; }
+.awaiting-entry .title-screen { display: flex; flex-direction: column; min-height: min(800px,calc(100svh - 48px)); }
+.awaiting-entry .cover { flex: 1; height: auto; min-height: 220px; }
+.awaiting-entry .cover>img { position: absolute; inset: 0; object-position: 50% 35%; }
+.awaiting-entry .cover-title { flex: 0 0 auto; }
+@media(max-width: 480px) { .awaiting-entry .title-screen { min-height: 100svh; } .awaiting-entry .cover { min-height: 200px; } }
