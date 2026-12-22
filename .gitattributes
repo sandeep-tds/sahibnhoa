@@ -1,0 +1,2 @@
+# Preserve the generated formatting of the upstream chess engine.
+v2/vendor/* -whitespace linguist-vendored

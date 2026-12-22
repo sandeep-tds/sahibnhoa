@@ -75,6 +75,11 @@ input:focus-visible { outline-offset: 1px; }
 .chapter-button .badge { font: 7px var(--mono); border: 1px solid #a6849e; padding: 7px 5px; white-space: nowrap; color: var(--pink); }
 .chapter-button.unlocked .badge { border-color: #91a694; color: var(--mint); }
 .dialog-note { font: 9px/1.7 var(--mono); color: var(--muted); margin: 19px 0 0; }
+.reset-progress { width: 100%; min-height: 40px; margin-top: 10px; background: transparent; border: 1px solid #5b4c5b; color: #bba3ad; font: 9px var(--mono); }
+.reset-progress:hover { color: var(--pink); border-color: var(--pink); }
+.reset-status { font: 10px/1.6 var(--mono); color: var(--mint); margin: 12px 0 0; }
+.reset-shortcut { flex-shrink: 0; width: 32px; min-height: 34px; background: #302b3d; border: 1px solid #796875; color: var(--pink); font-size: 20px; }
+.topbar .brand { flex: 1; }
 .scene-preview { padding: 28px 26px; }
 .scene-kicker { font: 10px var(--mono); margin: 28px 0 6px; color: var(--mint); }
 .scene-preview h2 { font-size: 43px; margin-top: 8px; }

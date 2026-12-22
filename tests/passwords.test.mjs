@@ -20,3 +20,5 @@ test('Leipzig needs both halves of the password', () => {
 test('unrecognized and empty passwords do not unlock a chapter', () => {
   for (const key of ['', ' ', 'anything', 'stg-invalid']) assert.equal(resolvePassword(key).ok, false);
 });
+
+test('separate ticket halves are required, normalized and identified when missing or wrong',async()=>{const {resolveTicketCodes}=await import('../v2/scripts/passwords.mjs');assert.deepEqual(resolveTicketCodes({sahib:'Leipzig'}).ids,['hoa']);assert.deepEqual(resolveTicketCodes({sahib:'HHL',hoa:'Leipzig'}).ids,['sahib','hoa']);assert.equal(resolveTicketCodes({sahib:' LEI PZIG ',hoa:' h h l '}).chapter.id,'leipzig');});

@@ -1,27 +1,26 @@
 import { chapters, resolvePassword } from './passwords.mjs';
 import { TitleMusic } from './audio.mjs';
+import { ProgressStore } from './progress.mjs';
+import { Adventure } from './adventure.mjs';
 const $ = id => document.getElementById(id);
-const SAVE_KEY = 'sahib-hoa-v2-progress';
 const music = new TitleMusic();
-let selectedId = null, returnTarget = $('play-sahib'), progress = { unlocked: [], active: null };
-try {
-  const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
-  if (saved && Array.isArray(saved.unlocked)) {
-    progress.unlocked = [...new Set(saved.unlocked.filter(id => chapters.some(chapter => chapter.id === id)))];
-    progress.active = progress.unlocked.includes(saved.active) ? saved.active : null;
-  }
-} catch {}
-function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(progress)); } catch {} }
+const MUSIC_KEY='sahib-hoa-v2-music';
+let musicEnabled=true,musicStarting=null;
+try{musicEnabled=localStorage.getItem(MUSIC_KEY)!=='off';}catch{}
+const store = new ProgressStore(), titleScreen = document.querySelector('.title-screen');
+let selectedId = null, directCityChapter = null, returnTarget = $('play-sahib');
+const adventure = new Adventure(document.querySelector('.game-case'), store, returnTitle, requestChapter, () => { if (music.active) [72, 76, 79].forEach((note, index) => music.tone(note, music.context.currentTime + index * .07, .25, 'triangle', .045, 3000)); }, (cue,intensity=0) => { music.setMode(cue); music.setIntensity(intensity); $('music').dataset.track = music.mode; $('music').dataset.intensity=music.intensity.toFixed(2); }, openReset);
 function updateContinue() {
-  $('continue').hidden = !progress.active;
-  const chapter = chapters.find(chapter => chapter.id === progress.active);
-  if (chapter) $('continue-detail').textContent = 'Return to your last unlocked chapter';
+  $('continue').hidden = !store.data.active;
+  const chapter = chapters.find(chapter => chapter.id === store.data.active);
+  if (chapter) $('continue-detail').textContent = 'Return to your saved chapter';
 }
 function setMessage(message, error = false) {
   $('password-message').textContent = message; $('password-message').classList.toggle('error', error);
   $('password').setAttribute('aria-invalid', String(error));
 }
-function openPassword(chapter, origin) {
+function openPassword(chapter, origin, enterCity = false) {
+  directCityChapter = enterCity ? chapter.id : null;
   selectedId = chapter.id; returnTarget = origin;
   const character = chapter.id === 'sahib' ? 'Sahib' : chapter.id === 'hoa' ? 'Hoa' : null;
   $('password-kicker').textContent = chapter.level;
@@ -33,16 +32,19 @@ function openPassword(chapter, origin) {
   setMessage('Your story is waiting.'); $('password-dialog').showModal(); $('password').focus();
 }
 function closePassword() {
-  $('password-dialog').close(); selectedId = null; $('password').value = ''; returnTarget.focus({ preventScroll: true });
+  $('password-dialog').close(); selectedId = null; directCityChapter = null; $('password').value = ''; returnTarget.focus({ preventScroll: true });
 }
-function showScene(chapter) {
-  progress.active = chapter.id; if (!progress.unlocked.includes(chapter.id)) progress.unlocked.push(chapter.id);
-  save(); updateContinue();
+function showScene(chapter, enterCity = directCityChapter === chapter.id) {
   if ($('password-dialog').open) $('password-dialog').close();
-  $('scene-kicker').textContent = chapter.level; $('scene-city').textContent = chapter.city; $('scene-story').textContent = chapter.story;
-  $('scene-preview').showModal(); $('back-to-title').focus();
+  if (enterCity && chapter.id !== 'halong') store.update(chapter.id,{phase:'explore'});
+  directCityChapter = null;
+  titleScreen.hidden = true; adventure.start(chapter); updateContinue();
 }
-function closeScene() { $('scene-preview').close(); selectedId = null; returnTarget.focus({ preventScroll: true }); }
+function returnTitle() { adventure.stop(); titleScreen.hidden = false; selectedId = null; updateContinue(); window.scrollTo({ top: 0, behavior: 'instant' }); returnTarget.focus({ preventScroll: true }); }
+function requestChapter(id) {
+  returnTitle(); const chapter = chapters.find(chapter => chapter.id === id); if (!chapter) return;
+  if (store.data.unlocked.includes(id)) showScene(chapter); else openPassword(chapter, id === 'sahib' ? $('play-sahib') : id === 'hoa' ? $('play-hoa') : $('chapters'));
+}
 $('play-sahib').onclick = () => openPassword(chapters.find(chapter => chapter.id === 'sahib'), $('play-sahib'));
 $('play-hoa').onclick = () => openPassword(chapters.find(chapter => chapter.id === 'hoa'), $('play-hoa'));
 $('password-form').addEventListener('submit', event => {
@@ -64,10 +66,10 @@ $('close-password').onclick = closePassword; $('back-password').onclick = closeP
 $('password-dialog').addEventListener('cancel', event => { event.preventDefault(); closePassword(); });
 $('chapters').onclick = () => {
   $('chapter-list').replaceChildren(...chapters.map(chapter => {
-    const unlocked = progress.unlocked.includes(chapter.id), button = document.createElement('button');
+    const unlocked = store.data.unlocked.includes(chapter.id), button = document.createElement('button');
     button.className = `chapter-button${unlocked ? ' unlocked' : ''}`; button.dataset.chapter = chapter.id;
     const content = document.createElement('span'), kicker = document.createElement('small'), city = document.createElement('strong'), badge = document.createElement('span');
-    kicker.textContent = chapter.level; city.textContent = chapter.name; badge.textContent = unlocked ? 'PLAY ↗' : 'ENTER PASSWORD →'; badge.className = 'badge';
+    kicker.textContent = chapter.level; city.textContent = unlocked ? chapter.city + ' · ' + chapter.name : chapter.name; badge.textContent = store.data.completed.includes(chapter.id) ? 'DONE ↗' : unlocked ? 'PLAY ↗' : 'ENTER PASSWORD →'; badge.className = 'badge';
     content.append(kicker, city); button.append(content, badge);
     button.onclick = () => {
       $('chapter-dialog').close(); returnTarget = $('chapters');
@@ -77,21 +79,45 @@ $('chapters').onclick = () => {
   })); $('chapter-dialog').showModal();
 };
 $('close-chapters').onclick = () => { $('chapter-dialog').close(); $('chapters').focus(); };
-$('back-to-title').onclick = closeScene;
-$('scene-preview').addEventListener('cancel', event => { event.preventDefault(); closeScene(); });
 $('continue').onclick = () => {
-  const chapter = chapters.find(chapter => chapter.id === progress.active);
+  const chapter = chapters.find(chapter => chapter.id === store.data.active);
   if (chapter) { returnTarget = $('continue'); showScene(chapter); }
 };
-$('music').onclick = async () => {
-  $('music').disabled = true;
-  try {
-    if (music.active) music.stop(); else await music.start();
-    $('music').innerHTML = `<span aria-hidden="true">♫</span> Music ${music.active ? 'on' : 'off'}`;
-    $('music').setAttribute('aria-pressed', String(music.active)); $('music').setAttribute('aria-label', `Turn music ${music.active ? 'off' : 'on'}`);
-  } catch { $('music').textContent = 'Music unavailable'; }
-  finally { $('music').disabled = false; }
+function openReset(origin = $('reset-shortcut')) {
+  for (const id of ['password-dialog','chapter-dialog']) if ($(id).open) $(id).close();
+  returnTarget = origin; returnTitle(); $('reset-dialog').showModal(); $('cancel-reset').focus();
+}
+function closeReset() { $('reset-dialog').close(); returnTarget.focus(); }
+$('reset-progress').onclick = () => openReset($('reset-progress'));
+$('reset-shortcut').onclick = () => openReset($('reset-shortcut'));
+$('cancel-reset').onclick = closeReset;
+$('reset-dialog').addEventListener('cancel',event=>{event.preventDefault();closeReset();});
+$('confirm-reset').onclick = () => {
+  adventure.stop(); store.reset(); selectedId=null; directCityChapter=null; returnTarget=$('play-sahib');
+  $('reset-dialog').close(); titleScreen.hidden=false; updateContinue();
+  $('reset-status').hidden=false; $('reset-status').textContent='All progress reset. Choose a character to begin again.';
+  history.replaceState(null,'',location.pathname); $('play-sahib').focus();
 };
+function showMusicState(){
+  const control=$('music');control.replaceChildren();const symbol=document.createElement('span');symbol.textContent='♫';symbol.setAttribute('aria-hidden','true');control.append(symbol,document.createTextNode('Music '+(musicEnabled?'on':'off')));
+  control.setAttribute('aria-pressed',String(musicEnabled));control.setAttribute('aria-label','Turn music '+(musicEnabled?'off':'on'));control.dataset.state=music.active?'playing':musicEnabled?'ready':'muted';
+}
+function saveMusicPreference(){try{localStorage.setItem(MUSIC_KEY,musicEnabled?'on':'off');}catch{}}
+async function startMusic(){
+  if(!musicEnabled||music.active)return;if(musicStarting)return musicStarting;
+  musicStarting=music.start().then(()=>{if(!musicEnabled)music.stop();else $('music').dataset.state='playing';}).catch(()=>{if(musicEnabled){$('music').textContent='Tap for music';$('music').dataset.state='retry';}}).finally(()=>{musicStarting=null;if($('music').dataset.state!=='retry')showMusicState();});
+  return musicStarting;
+}
+function startOnGesture(event){if(!musicEnabled||event.target?.closest?.('#music'))return;void startMusic();}
+document.addEventListener('pointerdown',startOnGesture,{capture:true});
+document.addEventListener('keydown',startOnGesture,{capture:true});
+$('music').onclick=async()=>{
+  if($('music').dataset.state==='retry'){await startMusic();return;}
+  musicEnabled=!musicEnabled;saveMusicPreference();if(!musicEnabled)music.stop();showMusicState();if(musicEnabled)await startMusic();
+};
+showMusicState();
 document.addEventListener('visibilitychange', () => { if (music.context) { if (document.hidden) music.context.suspend().catch(() => {}); else if (music.active) music.context.resume().catch(() => {}); } });
 window.addEventListener('pagehide', () => music.stop());
 updateContinue();
+const requestedChapter=chapters.find(chapter=>chapter.id===new URLSearchParams(location.search).get('chapter'));
+if(requestedChapter){returnTarget=$('chapters');if(store.data.unlocked.includes(requestedChapter.id))showScene(requestedChapter,requestedChapter.id!=='halong');else openPassword(requestedChapter,$('chapters'),requestedChapter.id!=='halong');}
