@@ -1,8 +1,8 @@
 import { TownWorld, MAPS, drawSprite } from './world.mjs';
 import { ChessChallenge, PipeChallenge, element } from './puzzle-views.mjs';
 import { MovieHangman } from './hangman.mjs';
-import { SurfChallenge } from './surf-view.mjs';
-import { GAME_CONFIG, whatsappLink } from './config.mjs';
+import { SurfChallenge } from './surf-view.mjs?v=pixel-1';
+import { GAME_CONFIG, whatsappLink } from './config.mjs?v=pixel-1';
 import { KnockoutScene, DepartureScene } from './story-scenes.mjs';
 import { sceneMusic } from './scene-music.mjs';
 import { evaluatePipes } from './pipes.mjs';

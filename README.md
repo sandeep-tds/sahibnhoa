@@ -10,11 +10,11 @@ The root URL opens the finished game. Existing QR codes still work.
 
 Starting passwords are **stg** for Sahib and **htb** for Hoa, case-insensitive. Choose a character, enter the invitation code and play that beginning. Each person can play on a separate phone: after completing either arc, enter both ticket codes to continue together. **GET CODE** optionally replays a beginning to find a missing code.
 
-Tap paths to walk and characters to talk. Keyboard movement and puzzle inputs also work. Music is enabled by default and starts on the first tap or key press; an explicit mute choice is remembered. Continue restores saved checkpoints on the same browser. Reset all progress clears the game's own save.
+Tap paths to walk and characters to talk. Keyboard movement and puzzle inputs also work. Music is enabled by default and starts on touch release, click or key press; an explicit mute choice is remembered. Continue restores saved checkpoints on the same browser. Reset all progress clears the game's own save.
 
 ## The adventure
 
-Delhi and Hanoi have distinct landmarks and street scenes. Sahib has a legal midgame chess challenge; Hoa has an operations-themed pipe puzzle. Their Leipzig arrival and graduation lead to a later movie memory and hangman. They then surf together to a wedding island, exchange rings and a kiss, and join a ballroom dinner. Sandeep delivers an envelope; **Read the letter** reveals the final message. WhatsApp and copy-message options let them send a completion signal manually.
+Delhi and Hanoi have distinct landmarks and street scenes. Sahib has a legal midgame chess challenge; Hoa has an operations-themed pipe puzzle. Their Leipzig arrival and graduation lead to a later movie memory and hangman. They then surf together to a wedding island using swipe-up to jump, swipe-down to duck, or the existing buttons, exchange rings and a kiss, and join a ballroom dinner. Sandeep delivers an envelope; **Read the letter** reveals the final message. WhatsApp and copy-message options let them send a completion signal manually.
 
 The game performs no bank transfer. Original photo references and local print files are excluded from this public repository; the approved derived illustrations are included.
 

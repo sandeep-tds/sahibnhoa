@@ -182,7 +182,7 @@ body.playing { padding: 0; --game-bar-height: calc(40px + env(safe-area-inset-to
 #film-hint { grid-column: span 2; display: grid; place-items: center; min-height: 44px; padding: 4px; font-size: 12px; box-shadow: none; }
 .adventure[data-chapter='leipzig'][data-phase='puzzle'] .level-body>.puzzle-copy, .adventure[data-chapter='leipzig'][data-phase='puzzle'] .level-body>.game-button:not(#film-hint) { grid-column: 1 / -1; }
 .surf-stage { order: -10; container-type: size; min-width: 0; min-height: 0; display: grid; place-items: center; }
-.surf-canvas { min-height: 0; height: 100%; width: min(100cqw,calc(100cqh * 1.5)); image-rendering: auto; }
+.surf-canvas { min-height: 0; height: 100%; width: min(100cqw,calc(100cqh * 1.5)); image-rendering: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
 .cinema-canvas { order: -10; min-height: 0; height: 100%; width: 100%; image-rendering: auto; }
 .cinema-canvas { object-fit: contain; background: #282a42; }
 .surf-hud { order: -9; font: 11px var(--mono); }

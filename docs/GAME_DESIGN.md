@@ -28,7 +28,7 @@ After completing either opening arc, the ticket screen presents separate fields 
 
 Each field has **GET CODE**, which optionally starts that beginning again to find its code, while retaining progress in the other chapters. Input drafts save. The screen scrolls within the portrait viewport when necessary.
 
-Music is enabled by default, starts on the first user gesture and remembers an explicit mute choice.
+Music is enabled by default, starts on touch release or click and remembers an explicit mute choice.
 
 ## Together / Leipzig and a later movie night
 
@@ -42,7 +42,7 @@ The theatre shows all three seated facing the screen, without their name labels.
 
 ## Together / Ha Long Bay
 
-Sahib and Hoa surf together, jumping over sharks and ducking beneath low storm clouds. The existing fair collision model and 185-to-325 px/s speed ramp remain. Boats, clouds, sharks and limestone scenery now use detailed smooth curves at device pixel density.
+Sahib and Hoa surf together, jumping over sharks and ducking beneath low storm clouds. Swipe up to jump and down for a 900 ms duck; the buttons and keyboard remain available. Swiping up clears the temporary duck. Android audio unlocks on touch release/click and retries an earlier blocked resume on later gestures. The existing fair collision model and 185-to-325 px/s speed ramp remain. Boats, clouds, sharks and limestone scenery now use detailed smooth curves at device pixel density.
 
 The target is **368**, shown prominently inside the gameplay screen. A clean run lasts about 50 seconds. Victory saves immediately, then the waves settle over a four-second approach to a decorated island. Their board moves to shore and the image fades into Oakwood. Leaving during this landing preserves the win. Wipeouts allow unlimited retries and preserve earlier chapters.
 
@@ -54,7 +54,7 @@ The couple proceeds to an indoor ballroom with chandeliers, draped windows, flow
 
 **Send the secret message** opens WhatsApp with exactly:
 
-> Hoa & Sahib Together Forever!! We reached Oakwood Island. Our wedding adventure is complete!
+> Sahib & Hoa forever! Now its our time to be Jason & Lucia
 
 Instructions explicitly tell them to select **Sandeep** from their WhatsApp contacts and tap Send. The empty phone-number setting enables the contact picker. Sending is manual; the app does not transfer money. Wedding replay is separate from surfing. Themes crossfade over 450 ms; the letter has quieter music. Read unfolds the envelope before revealing the text. **Copy message** provides clipboard and manual-selection fallbacks.
 

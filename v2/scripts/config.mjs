@@ -4,7 +4,7 @@ export const GAME_CONFIG = {
   // Add your country-code phone number here before sharing the finished gift.
   // An empty value uses WhatsApp's contact/share picker instead.
   whatsappNumber: '',
-  whatsappMessage: 'Hoa & Sahib Together Forever!! We reached Oakwood Island. Our wedding adventure is complete!',
+  whatsappMessage: 'Sahib & Hoa forever! Now its our time to be Jason & Lucia',
   signalLabel: 'SEND THE SECRET MESSAGE ↗',
   signalInstructions: 'Choose Sandeep from your WhatsApp contacts, then tap Send. The message is already written for you.',
   giftMessage: [

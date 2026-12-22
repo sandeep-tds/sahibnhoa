@@ -49,12 +49,15 @@ export class TitleMusic {
     let seed = 42163;
     for (let i = 0; i < data.length; i++) { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; data[i] = seed / 2147483648 - 1; }
   }
-  async start() {
-    if (this.active) return;
+  unlock() {
     const Audio = window.AudioContext || window.webkitAudioContext;
     if (!Audio) throw new Error('Audio is unavailable');
     this.context ||= new Audio(); this.prepare(this.context);
-    await this.context.resume();
+    return this.context.resume();
+  }
+  async start() {
+    if (this.active) { await this.unlock(); return; }
+    await this.unlock();
     this.delay.delayTime.setValueAtTime(this.eighth() * .75, this.context.currentTime);
     this.master.gain.cancelScheduledValues(this.context.currentTime);
     this.master.gain.setTargetAtTime(this.sceneVolume(), this.context.currentTime, .08);
